@@ -1,0 +1,18 @@
+# Render Blueprint: backend (REST + /mcp + Genie). Database = external Postgres (e.g. Neon free tier) via DATABASE_URL.
+services:
+  - type: web
+    name: twiggy-genie-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false          # paste Neon/Supabase connection string
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: CORS_ORIGINS
+        sync: false          # your frontend URL, e.g. https://twiggy-genie.vercel.app
